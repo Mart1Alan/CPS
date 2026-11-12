@@ -1,0 +1,1606 @@
+{
+ "generado": "2026-11-12T13:26:20",
+ "semilla": 2026,
+ "corridas": [
+  {
+   "id_simulacion": 0,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 1,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 2,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 3,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 4,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 5,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 6,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 7,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 8,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 9,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 10,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 11,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 12,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 13,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 14,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 15,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 16,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 17,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 18,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 19,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 20,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 21,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 22,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 23,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 24,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 25,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 26,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 27,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 28,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 29,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 30,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 31,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 32,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 33,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 34,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 35,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 36,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 37,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 38,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 39,
+   "escenario": "normal",
+   "inicio_anomalia_s": null,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 40,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 592.0,
+   "gamma": 0.0032772540953999955,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 41,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 582.0,
+   "gamma": 0.005987169893930336,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 42,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 556.0,
+   "gamma": 0.004715149526018736,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 43,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 500.0,
+   "gamma": 0.005859898480686266,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 44,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 554.0,
+   "gamma": 0.005688080019066004,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 45,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 500.0,
+   "gamma": 0.004109136155350205,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 46,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 448.0,
+   "gamma": 0.0032504194413467812,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 47,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 380.0,
+   "gamma": 0.004916042996244714,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 48,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 402.0,
+   "gamma": 0.0028303358142569143,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 49,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 554.0,
+   "gamma": 0.0046917651366283775,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 50,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 532.0,
+   "gamma": 0.005502334624703989,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 51,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 540.0,
+   "gamma": 0.005327210032703667,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 52,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 534.0,
+   "gamma": 0.003133217032553253,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 53,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 482.0,
+   "gamma": 0.002144177225978844,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 54,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 590.0,
+   "gamma": 0.005126761046849697,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 55,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 554.0,
+   "gamma": 0.0026140674614836892,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 56,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 384.0,
+   "gamma": 0.0045952875700517246,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 57,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 520.0,
+   "gamma": 0.005018559098578668,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 58,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 572.0,
+   "gamma": 0.002788985528555423,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 59,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 444.0,
+   "gamma": 0.0031414388849818065,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 60,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 596.0,
+   "gamma": 0.005451010942395732,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 61,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 444.0,
+   "gamma": 0.003913054739854654,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 62,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 594.0,
+   "gamma": 0.002788518066024044,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 63,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 572.0,
+   "gamma": 0.004197292901424205,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 64,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 408.0,
+   "gamma": 0.0045286986965488146,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 65,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 380.0,
+   "gamma": 0.002697610574557805,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 66,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 558.0,
+   "gamma": 0.003175137796793106,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 67,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 520.0,
+   "gamma": 0.005091262368099598,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 68,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 592.0,
+   "gamma": 0.004232914738413982,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 69,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 364.0,
+   "gamma": 0.005904995575129832,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 70,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 390.0,
+   "gamma": 0.002359528841199085,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 71,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 480.0,
+   "gamma": 0.002281934326837681,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 72,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 496.0,
+   "gamma": 0.003880754570932709,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 73,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 420.0,
+   "gamma": 0.002785471965458616,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 74,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 396.0,
+   "gamma": 0.005174009654963414,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 75,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 392.0,
+   "gamma": 0.003659632172794694,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 76,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 384.0,
+   "gamma": 0.005287047150305917,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 77,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 446.0,
+   "gamma": 0.004404211843505819,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 78,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 376.0,
+   "gamma": 0.005230158247918463,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 79,
+   "escenario": "fuga_termica",
+   "inicio_anomalia_s": 598.0,
+   "gamma": 0.004119013339461467,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 80,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 382.0,
+   "gamma": 0.0,
+   "drift": 0.006304242118843666,
+   "sigma_final": 0.2989177268499372,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 81,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 396.0,
+   "gamma": 0.0,
+   "drift": 0.004533144352629291,
+   "sigma_final": 0.3317770667799855,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 82,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 436.0,
+   "gamma": 0.0,
+   "drift": 0.006586378406290882,
+   "sigma_final": 0.5991125333671459,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 83,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 460.0,
+   "gamma": 0.0,
+   "drift": -0.003734894325841065,
+   "sigma_final": 0.5790077047852653,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 84,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 550.0,
+   "gamma": 0.0,
+   "drift": 0.0036820716178447037,
+   "sigma_final": 0.34710365280279276,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 85,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 546.0,
+   "gamma": 0.0,
+   "drift": 0.007117743401362576,
+   "sigma_final": 0.2799004785584516,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 86,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 596.0,
+   "gamma": 0.0,
+   "drift": 0.006995809080371306,
+   "sigma_final": 0.45277256789536985,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 87,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 514.0,
+   "gamma": 0.0,
+   "drift": 0.003151479763205818,
+   "sigma_final": 0.4073158555959856,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 88,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 450.0,
+   "gamma": 0.0,
+   "drift": 0.004275333168709106,
+   "sigma_final": 0.5998501516742194,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 89,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 506.0,
+   "gamma": 0.0,
+   "drift": -0.007519916303507134,
+   "sigma_final": 0.570368379591824,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 90,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 492.0,
+   "gamma": 0.0,
+   "drift": -0.004407535067175409,
+   "sigma_final": 0.3403698709845323,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 91,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 530.0,
+   "gamma": 0.0,
+   "drift": -0.004970796936760279,
+   "sigma_final": 0.46946349980965585,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 92,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 554.0,
+   "gamma": 0.0,
+   "drift": -0.005873499219385869,
+   "sigma_final": 0.3585284326579639,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 93,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 372.0,
+   "gamma": 0.0,
+   "drift": 0.003781625134620728,
+   "sigma_final": 0.35351600430152946,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 94,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 468.0,
+   "gamma": 0.0,
+   "drift": 0.00518642248223322,
+   "sigma_final": 0.37078227302806105,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 95,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 402.0,
+   "gamma": 0.0,
+   "drift": -0.006285050131292701,
+   "sigma_final": 0.3161718093707816,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 96,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 464.0,
+   "gamma": 0.0,
+   "drift": 0.005812129070307255,
+   "sigma_final": 0.5256127446544842,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 97,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 420.0,
+   "gamma": 0.0,
+   "drift": -0.0047109685614798984,
+   "sigma_final": 0.4121925256964376,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 98,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 578.0,
+   "gamma": 0.0,
+   "drift": -0.00533073059600524,
+   "sigma_final": 0.5501657183485793,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 99,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 470.0,
+   "gamma": 0.0,
+   "drift": 0.006671796651193022,
+   "sigma_final": 0.35684665619722417,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 100,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 426.0,
+   "gamma": 0.0,
+   "drift": -0.003370387167083387,
+   "sigma_final": 0.5682853372615604,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 101,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 474.0,
+   "gamma": 0.0,
+   "drift": 0.006941207070396346,
+   "sigma_final": 0.38308080613431617,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 102,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 494.0,
+   "gamma": 0.0,
+   "drift": 0.005256458627763861,
+   "sigma_final": 0.508750873635083,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 103,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 518.0,
+   "gamma": 0.0,
+   "drift": -0.004498417686667404,
+   "sigma_final": 0.5599893298632432,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 104,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 452.0,
+   "gamma": 0.0,
+   "drift": 0.004895082849672536,
+   "sigma_final": 0.38302783098004045,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 105,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 418.0,
+   "gamma": 0.0,
+   "drift": -0.003467698364199388,
+   "sigma_final": 0.569870338822144,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 106,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 382.0,
+   "gamma": 0.0,
+   "drift": -0.006430920038098939,
+   "sigma_final": 0.41161502020336266,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 107,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 490.0,
+   "gamma": 0.0,
+   "drift": 0.0036519007531080248,
+   "sigma_final": 0.5152768076635212,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 108,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 370.0,
+   "gamma": 0.0,
+   "drift": -0.004464531913818998,
+   "sigma_final": 0.47336972804746735,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 109,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 396.0,
+   "gamma": 0.0,
+   "drift": -0.007695598337745011,
+   "sigma_final": 0.5829138359630257,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 110,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 546.0,
+   "gamma": 0.0,
+   "drift": 0.004559112381495015,
+   "sigma_final": 0.27756932730940825,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 111,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 526.0,
+   "gamma": 0.0,
+   "drift": 0.004312690909199685,
+   "sigma_final": 0.4905042973030586,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 112,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 526.0,
+   "gamma": 0.0,
+   "drift": 0.006943167506066515,
+   "sigma_final": 0.4585143154218595,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 113,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 496.0,
+   "gamma": 0.0,
+   "drift": 0.005289084480573577,
+   "sigma_final": 0.5642070830054138,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 114,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 488.0,
+   "gamma": 0.0,
+   "drift": -0.003274641878043782,
+   "sigma_final": 0.4814756926445346,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 115,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 502.0,
+   "gamma": 0.0,
+   "drift": -0.0048582960666788385,
+   "sigma_final": 0.41922758665569093,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 116,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 536.0,
+   "gamma": 0.0,
+   "drift": -0.007835919921520766,
+   "sigma_final": 0.5114744372963183,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 117,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 386.0,
+   "gamma": 0.0,
+   "drift": -0.006637850482453526,
+   "sigma_final": 0.41926322470783783,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 118,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 570.0,
+   "gamma": 0.0,
+   "drift": -0.00393654602430106,
+   "sigma_final": 0.439823757899491,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 119,
+   "escenario": "sensor_degradado",
+   "inicio_anomalia_s": 508.0,
+   "gamma": 0.0,
+   "drift": 0.00705421546928691,
+   "sigma_final": 0.3210283901470951,
+   "sesgo": 0.0,
+   "forma_fdi": null
+  },
+  {
+   "id_simulacion": 120,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 508.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -1.8877577634976395,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 121,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 434.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -3.6019898476421726,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 122,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 596.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 2.586523808884568,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 123,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 360.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 1.94507478920874,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 124,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 432.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 2.387326216719344,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 125,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 556.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.1219804240748665,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 126,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 556.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -1.511328575014008,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 127,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 442.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.4731484488769686,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 128,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 430.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.596293970406158,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 129,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 578.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 1.5521097917572657,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 130,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 396.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.000129830733267,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 131,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 476.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.898794641513728,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 132,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 454.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.635490654728528,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 133,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 390.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 3.707109300409326,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 134,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 494.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -3.1322251727062547,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 135,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 564.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 2.9950607462217134,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 136,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 586.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 3.651474010166321,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 137,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 454.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -3.3227856875424964,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 138,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 540.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 2.915501626274244,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 139,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 480.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 3.3462572716911225,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 140,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 406.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -1.6978904886428257,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 141,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 376.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 1.583576727710237,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 142,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 392.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 3.8937855517612006,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 143,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 466.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 3.1629226540842934,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 144,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 452.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 2.592076646040285,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 145,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 396.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.3567955934269613,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 146,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 548.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 2.932620943899086,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 147,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 504.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -1.825365374578409,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 148,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 496.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -3.444050078416071,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 149,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 538.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.3746537240804404,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 150,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 362.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.243943074754789,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 151,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 462.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.8320048081997093,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 152,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 592.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -1.8066080854898958,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 153,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 362.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 2.8013841287927783,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 154,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 516.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.094396199848184,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 155,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 538.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 1.8057967530866041,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 156,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 470.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -1.8812699230983665,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 157,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 470.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 1.8322170214500217,
+   "forma_fdi": "escalon"
+  },
+  {
+   "id_simulacion": 158,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 404.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": 1.985455166261195,
+   "forma_fdi": "rampa"
+  },
+  {
+   "id_simulacion": 159,
+   "escenario": "ataque_fdi",
+   "inicio_anomalia_s": 544.0,
+   "gamma": 0.0,
+   "drift": 0.0,
+   "sigma_final": 0.05,
+   "sesgo": -2.273842346555777,
+   "forma_fdi": "rampa"
+  }
+ ]
+}

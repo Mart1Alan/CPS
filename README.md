@@ -43,13 +43,3 @@ y[k]   = T[k] + s[k] + v[k] + d[k]
 
 α = 0,04, β = 0,8 °C, Ts = 2 s, T_amb = 22 °C, consigna 31 °C ± 0,5 °C, σ_v = 0,05 °C.
 q: fuga térmica, s: deriva del sensor, v: ruido del sensor, d: dato inyectado por FDI.
-
-## Estado (Entrega 1)
-
-- [x] Simulación de la planta en lazo abierto validada contra la solución analítica
-- [x] Generación de las 4 clases con severidad e instante de inicio aleatorios
-- [x] Dataset CSV reproducible (semilla 2026)
-- [x] Primeras métricas de los 3 métodos
-- [x] Plan de pruebas P1–P7 automatizado (7/7 aprobadas)
-- [ ] Ajuste de hiperparámetros y escenarios más difíciles (Entrega 2)
-- [ ] Dashboard con alertas (Entrega 2–final)

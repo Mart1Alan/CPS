@@ -1,0 +1,44 @@
+{
+  "ventanas_entrenamiento": 3985,
+  "ventanas_prueba": 1706,
+  "corridas_prueba": 48,
+  "UMAP_kNN": {
+    "accuracy": 0.9695193434935522,
+    "F1_macro": 0.952948016420811,
+    "recall_por_clase": {
+      "normal": 1.0,
+      "fuga_termica": 0.8947368421052632,
+      "sensor_degradado": 0.9887640449438202,
+      "ataque_fdi": 0.9239130434782609
+    },
+    "FPR": 0.0,
+    "recall_deteccion": 0.9962917181705809,
+    "precision": 1.0,
+    "F1_binario": 0.9981424148606811,
+    "retardo_mediana_s": 66.0,
+    "retardo_p90_s": 86.0,
+    "corridas_detectadas_%": 100.0
+  },
+  "IsolationForest": {
+    "FPR": 0.054626532887402456,
+    "recall_deteccion": 0.9814585908529048,
+    "precision": 0.9418742586002372,
+    "F1_binario": 0.9612590799031477,
+    "retardo_mediana_s": 55.0,
+    "retardo_p90_s": 74.0,
+    "corridas_detectadas_%": 100.0
+  },
+  "Autoencoder": {
+    "FPR": 0.03567447045707915,
+    "recall_deteccion": 1.0,
+    "precision": 0.9619500594530321,
+    "F1_binario": 0.9806060606060606,
+    "retardo_mediana_s": 58.0,
+    "retardo_p90_s": 79.0,
+    "corridas_detectadas_%": 100.0
+  },
+  "latencia_analisis_ms": {
+    "mediana": 10.034952000012254,
+    "max": 13.29388999999992
+  }
+}

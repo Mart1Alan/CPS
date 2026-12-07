@@ -1,0 +1,7 @@
+metodo,etiqueta,baja,media,alta,muy baja (extra)
+PCA + kNN,ataque_fdi,0.777,0.777,0.862,0.294
+PCA + kNN,fuga_termica,0.845,0.911,0.938,0.630
+PCA + kNN,sensor_degradado,1.000,0.988,0.990,0.865
+UMAP + kNN,ataque_fdi,0.938,0.982,0.871,0.263
+UMAP + kNN,fuga_termica,0.845,0.926,0.952,0.640
+UMAP + kNN,sensor_degradado,0.987,0.982,0.986,0.764

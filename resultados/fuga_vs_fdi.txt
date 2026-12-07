@@ -1,0 +1,30 @@
+== UMAP + kNN: ventanas de FUGA según tiempo desde el inicio (fracción por clase predicha)
+pred     ataque_fdi  fuga_termica  normal
+tramo                                    
+0–1 min       0.700         0.225   0.075
+1–2 min       0.217         0.783   0.000
+2–3 min       0.042         0.958   0.000
+3–5 min       0.000         0.996   0.004
+> 5 min       0.000         1.000   0.000
+
+== UMAP + kNN: ventanas de FDI según signo del sesgo
+pred     ataque_fdi  fuga_termica  normal
+signo                                    
+sesgo +       0.877         0.118   0.006
+sesgo −       0.974         0.000   0.026
+
+== PCA + kNN: ventanas de FUGA según tiempo desde el inicio (fracción por clase predicha)
+pred     ataque_fdi  fuga_termica  normal
+tramo                                    
+0–1 min       0.725         0.142   0.133
+1–2 min       0.267         0.733   0.000
+2–3 min       0.025         0.975   0.000
+3–5 min       0.000         1.000   0.000
+> 5 min       0.000         1.000   0.000
+
+== PCA + kNN: ventanas de FDI según signo del sesgo
+pred     ataque_fdi  fuga_termica  normal  sensor_degradado
+signo                                                      
+sesgo +       0.825         0.073   0.096             0.006
+sesgo −       0.804         0.000   0.194             0.002
+

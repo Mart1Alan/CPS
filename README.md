@@ -15,9 +15,13 @@ src/
   generar_dataset.py        genera data/dataset.csv (4 clases) y data/corridas.json
   graficos.py               figuras del hito (figs/)
   features.py               ventanas de 60 s y características (solo usa y[k] y u[k])
-  metricas_preliminares.py  UMAP+kNN vs. Isolation Forest vs. Autoencoder
+  metricas_preliminares.py  métricas del informe de avance (1 división)
+  evaluacion_final.py       evaluación final: UMAP+kNN vs. PCA+kNN, IF y AE; 5 repeticiones,
+                            severidad y confusión fuga vs. FDI
+  diagnosticador.py         modelo para el dashboard: entrena/guarda y diagnosticar(y, u)
+  demo_tiempo_real.py       ejemplo de diagnóstico en tiempo real (cada 30 s)
 tests/
-  test_plan_pruebas.py      plan de pruebas P1–P7
+  test_plan_pruebas.py      plan de pruebas P1–P8
 data/                       dataset generado
 figs/                       figuras
 resultados/                 métricas (JSON) y registro de pruebas
@@ -30,7 +34,10 @@ docs/                       texto para el informe
 pip install -r requirements.txt
 python src/generar_dataset.py          # 160 corridas (40 por clase), 20 min c/u, Ts = 2 s
 python src/graficos.py
-python src/metricas_preliminares.py    # ~1 min
+python src/metricas_preliminares.py    # ~1 min (resultados del avance)
+python src/evaluacion_final.py         # ~5 min (resultados de la presentación final)
+python src/diagnosticador.py           # ~1 min, crea modelos/diagnosticador.joblib (no se versiona)
+python src/demo_tiempo_real.py --clase fuga_termica --rapido
 python -m pytest -v tests/
 ```
 
@@ -43,3 +50,12 @@ y[k]   = T[k] + s[k] + v[k] + d[k]
 
 α = 0,04, β = 0,8 °C, Ts = 2 s, T_amb = 22 °C, consigna 31 °C ± 0,5 °C, σ_v = 0,05 °C.
 q: fuga térmica, s: deriva del sensor, v: ruido del sensor, d: dato inyectado por FDI.
+
+## Estado (presentación final)
+
+- [x] Línea base PCA + kNN en las mismas condiciones que UMAP + kNN
+- [x] 5 repeticiones por corrida; tabla meta vs. medido (`resultados/tabla_meta_vs_medido.csv`)
+- [x] Desempeño por clase y severidad, incluido un conjunto de severidad muy baja
+- [x] Análisis de la confusión fuga temprana vs. FDI
+- [x] Diagnosticador listo para el dashboard (`src/diagnosticador.py`)
+- [x] Plan de pruebas P1–P8 (8/8 aprobadas)

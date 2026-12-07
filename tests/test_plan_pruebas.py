@@ -99,3 +99,24 @@ def test_P7_latencia_extraccion():
         caracteristicas(r["temperatura_medida_C"], r["calefactor"])
     ms = 1000 * (time.perf_counter() - t) / 100
     assert ms < 500
+
+
+def test_P8_diagnosticador_dashboard():
+    """P8: el diagnosticador que usa el dashboard entrega una clase válida, probabilidades que
+    suman 1, la coordenada 2D de la ventana y responde en < 500 ms; además se puede guardar y cargar."""
+    import tempfile
+    from diagnosticador import Diagnosticador
+    df, meta = generar(corridas_por_clase=4, n=300, semilla=11)
+    inicios = {m["id_simulacion"]: m["inicio_anomalia_s"] for m in meta}
+    diag = Diagnosticador.entrenar(df, inicios)
+    with tempfile.TemporaryDirectory() as d:
+        ruta = Path(d) / "m.joblib"
+        diag.guardar(ruta)
+        diag = Diagnosticador.cargar(ruta)
+    r = simular(P, 30, rng=np.random.default_rng(6))
+    diag.diagnosticar(r["temperatura_medida_C"], r["calefactor"])  # primera llamada (compilación)
+    res = diag.diagnosticar(r["temperatura_medida_C"], r["calefactor"])
+    assert res["clase"] in CLASES
+    assert abs(sum(res["probabilidades"].values()) - 1) < 1e-9
+    assert len(res["coord_2d"]) == 2
+    assert res["latencia_ms"] < 500

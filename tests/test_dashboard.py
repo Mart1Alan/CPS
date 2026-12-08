@@ -40,17 +40,19 @@ def test_ventanas_y_sin_muestras_futuras(corrida):
     sesion, reloj, diag = corrida
     assert sesion.estado()["serie"]["tiempo_s"] == []
     sesion.accion("iniciar")
-    reloj.ahora = 86
-    assert sesion.estado()["muestras"] == 44
+    reloj.ahora = 116
+    assert sesion.estado()["muestras"] == 59
     assert diag.ventanas == []
-    reloj.ahora = 88
+    reloj.ahora = 118
     estado = sesion.estado()
-    assert estado["muestras"] == 45
+    assert estado["muestras"] == 60
     assert len(diag.ventanas) == 1
-    np.testing.assert_equal(diag.ventanas[0][0], sesion.datos["temperatura_medida_C"][15:45])
-    reloj.ahora = 148
-    assert sesion.estado()["muestras"] == 75
+    np.testing.assert_equal(diag.ventanas[0][0], sesion.datos["temperatura_medida_C"][30:60])
+    reloj.ahora = 178
+    assert sesion.estado()["muestras"] == 90
     assert len(diag.ventanas) == 3
+    np.testing.assert_equal(diag.ventanas[1][0], sesion.datos["temperatura_medida_C"][45:75])
+    np.testing.assert_equal(diag.ventanas[2][0], sesion.datos["temperatura_medida_C"][60:90])
 
 
 def test_pausa_continuacion_y_reinicio(corrida):
@@ -69,7 +71,7 @@ def test_pausa_continuacion_y_reinicio(corrida):
     sesion.accion("iniciar")
     reloj.ahora = 105
     assert sesion.estado()["muestras"] == 46
-    assert len(diag.ventanas) == 1
+    assert len(diag.ventanas) == 0
 
 
 def test_fin_de_corrida(corrida):
@@ -80,7 +82,7 @@ def test_fin_de_corrida(corrida):
     estado = sesion.estado()
     assert estado["estado"] == "finalizada"
     assert estado["muestras"] == 600
-    assert len(diag.ventanas) == 38
+    assert len(diag.ventanas) == 37
     assert sesion.accion("iniciar")["estado"] == "finalizada"
 
 
@@ -159,3 +161,111 @@ def test_reloj_cubre_el_ultimo_intervalo_de_muestreo(corrida):
     estado = sesion.estado()
     assert estado["tiempo_simulado_s"] == estado["duracion_s"] == 1200
     assert estado["estado"] == "finalizada"
+
+
+class DiagnosticoSecuencia:
+    def __init__(self, clases):
+        self.clases = iter(clases)
+
+    def diagnosticar(self, y, u):
+        clase = next(self.clases, "normal")
+        return {"clase": clase, "alerta": clase != "normal", "mensaje": clase,
+                "probabilidades": {clase: .8}, "latencia_ms": 1.0}
+
+
+def test_historial_agrupa_cambia_y_cierra():
+    reloj = Reloj()
+    diag = DiagnosticoSecuencia(["ataque_fdi", "ataque_fdi", "fuga_termica", "normal"])
+    sesion = Sesion(diag, reloj)
+    sesion.accion("iniciar")
+    reloj.ahora = 148
+    estado = sesion.estado()
+    assert len(estado["alertas"]) == 1
+    assert estado["alertas"][0]["inicio_s"] == 118
+    assert estado["alertas"][0]["fin_s"] is None
+    reloj.ahora = 208
+    eventos = sesion.estado()["alertas"]
+    assert len(eventos) == 2
+    assert eventos[0]["fin_s"] == 178
+    assert eventos[0]["motivo_cierre"] == "cambio_diagnostico"
+    assert eventos[0]["duracion_s"] == 60
+    assert eventos[1]["fin_s"] == 208
+    assert eventos[1]["motivo_cierre"] == "operacion_normal"
+    assert eventos[1]["duracion_s"] == 30
+
+
+def test_historial_pausa_y_conserva_eventos_al_reiniciar():
+    reloj = Reloj()
+    sesion = Sesion(DiagnosticoSecuencia(["fuga_termica"]), reloj)
+    sesion.accion("reiniciar", "fuga_termica", 1)
+    assert sesion.estado()["corrida_id"] == 1
+    sesion.accion("iniciar")
+    reloj.ahora = 130
+    sesion.accion("pausar")
+    reloj.ahora = 200
+    assert sesion.estado()["alertas"][0]["duracion_s"] == 12
+    estado = sesion.accion("reiniciar", "normal", 1)
+    assert estado["corrida_id"] == 2
+    assert len(estado["alertas"]) == 1
+    assert estado["alertas"][0]["motivo_cierre"] == "reinicio"
+    assert estado["alertas"][0]["fin_s"] == 130
+    estado["alertas"][0]["clase"] = "alterada"
+    assert sesion.estado()["alertas"][0]["clase"] == "fuga_termica"
+
+
+def test_fin_de_corrida_no_se_registra_como_recuperacion():
+    reloj = Reloj()
+    sesion = Sesion(DiagnosticoSecuencia(["normal"] * 36 + ["fuga_termica"]), reloj)
+    sesion.accion("iniciar")
+    reloj.ahora = 1200
+    estado = sesion.estado()
+    assert estado["alertas"][0]["fin_s"] == 1200
+    assert estado["alertas"][0]["motivo_cierre"] == "fin_corrida"
+    assert estado["diagnostico"]["alerta"] is True
+
+
+def test_csv_incluye_todos_los_eventos_y_encabezados():
+    import csv
+    import io
+    reloj = Reloj()
+    sesion = Sesion(DiagnosticoSecuencia(["ataque_fdi", "normal"]), reloj)
+    vacio = list(csv.DictReader(io.StringIO(sesion.exportar_alertas().decode("utf-8-sig"))))
+    assert vacio == []
+    sesion.accion("iniciar")
+    reloj.ahora = 148
+    contenido = sesion.exportar_alertas()
+    filas = list(csv.DictReader(io.StringIO(contenido.decode("utf-8-sig"))))
+    assert len(filas) == 1
+    assert filas[0]["clase"] == "ataque_fdi"
+    assert float(filas[0]["inicio_s"]) == 118
+    assert float(filas[0]["fin_s"]) == 148
+    assert filas[0]["motivo_cierre"] == "operacion_normal"
+    assert filas[0]["registrada_en"].endswith("+00:00")
+    servidor = crear_servidor(sesion, 0)
+    hilo = threading.Thread(target=servidor.serve_forever, daemon=True)
+    hilo.start()
+    try:
+        with urlopen(f"http://127.0.0.1:{servidor.server_port}/api/alertas.csv") as r:
+            assert "attachment" in r.headers["Content-Disposition"]
+            assert r.headers["Content-Type"].startswith("text/csv")
+            assert r.read() == contenido
+    finally:
+        servidor.shutdown()
+        servidor.server_close()
+        hilo.join()
+
+
+@pytest.mark.parametrize("velocidad,segundos_reales", [(1, 1200), (10, 120), (30, 40)])
+def test_duracion_completa_por_velocidad(corrida, velocidad, segundos_reales):
+    sesion, reloj, _ = corrida
+    sesion.accion("reiniciar", "normal", velocidad)
+    sesion.accion("iniciar")
+    reloj.ahora = segundos_reales - .01
+    estado = sesion.estado()
+    assert estado["estado"] == "en_curso"
+    assert estado["tiempo_simulado_s"] < 1200
+    reloj.ahora = segundos_reales
+    estado = sesion.estado()
+    assert estado["tiempo_simulado_s"] == estado["duracion_s"] == 1200
+    assert estado["estado"] == "finalizada"
+    assert estado["muestras"] == 600

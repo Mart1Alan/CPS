@@ -1,5 +1,8 @@
 """Panel local S5. Ejecutar: python src/dashboard.py (http://127.0.0.1:8501)."""
 import argparse
+import csv
+import io
+from datetime import datetime, timezone
 import json
 import math
 import threading
@@ -10,7 +13,7 @@ from pathlib import Path
 import numpy as np
 
 from diagnosticador import Diagnosticador, RUTA_MODELO
-from features import PASO, VENTANA
+from features import CALENTAMIENTO, PASO, VENTANA
 from planta import CLASES, ParametrosPlanta, anomalia_aleatoria, simular
 
 
@@ -21,9 +24,14 @@ class Sesion:
         self.diag = diagnosticador
         self.reloj = reloj
         self.lock = threading.Lock()
+        self.alertas = []
+        self.alerta_actual = None
+        self.corrida_id = 0
         self._reiniciar("normal", 1)
 
     def _reiniciar(self, clase, velocidad):
+        if self.corrida_id == 0 or self.n > 0:
+            self.corrida_id += 1
         self.p = ParametrosPlanta()
         self.clase, self.velocidad = clase, velocidad
         rng = np.random.default_rng(123)
@@ -43,15 +51,60 @@ class Sesion:
         self.ancla = ahora
         objetivo = min(len(self.datos["tiempo_s"]), math.floor(self.transcurrido / self.p.Ts) + 1)
         for k in range(self.n, objetivo):
-            if k >= VENTANA and (k + 1) % PASO == 0:
+            if k + 1 >= CALENTAMIENTO + VENTANA and (k + 1 - CALENTAMIENTO - VENTANA) % PASO == 0:
                 self.resultado = self.diag.diagnosticar(
                     self.datos["temperatura_medida_C"][k + 1 - VENTANA:k + 1],
                     self.datos["calefactor"][k + 1 - VENTANA:k + 1],
                 )
                 self.resultado = {**self.resultado, "tiempo_s": float(self.datos["tiempo_s"][k])}
+                self._registrar_alerta(self.resultado)
         self.n = objetivo
         if self.transcurrido >= self.duracion:
+            self._cerrar_alerta(self.duracion, "fin_corrida")
             self.activa = False
+
+    def _cerrar_alerta(self, tiempo, motivo):
+        if self.alerta_actual is None:
+            return
+        self.alerta_actual.update(fin_s=tiempo, motivo_cierre=motivo)
+        self.alerta_actual = None
+
+    def _registrar_alerta(self, resultado):
+        actual = self.alerta_actual
+        if actual is not None and (not resultado["alerta"] or actual["clase"] != resultado["clase"]):
+            motivo = "cambio_diagnostico" if resultado["alerta"] else "operacion_normal"
+            self._cerrar_alerta(resultado["tiempo_s"], motivo)
+        if not resultado["alerta"]:
+            return
+        if self.alerta_actual is None:
+            self.alerta_actual = {
+                "id": len(self.alertas) + 1,
+                "corrida_id": self.corrida_id,
+                "escenario": self.clase,
+                "velocidad": self.velocidad,
+                "clase": resultado["clase"],
+                "inicio_s": resultado["tiempo_s"],
+                "fin_s": None,
+                "motivo_cierre": None,
+                "registrada_en": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            }
+            self.alertas.append(self.alerta_actual)
+        self.alerta_actual["probabilidad"] = resultado["probabilidades"][resultado["clase"]]
+
+    def _historial(self):
+        return [{**a, "duracion_s": max(0.0, (a["fin_s"] if a["fin_s"] is not None else self.transcurrido) - a["inicio_s"])}
+                for a in self.alertas]
+
+    def exportar_alertas(self):
+        with self.lock:
+            self._avanzar()
+            salida = io.StringIO(newline="")
+            campos = ["id", "corrida_id", "escenario", "velocidad", "clase", "inicio_s", "fin_s",
+                      "duracion_s", "probabilidad", "motivo_cierre", "registrada_en"]
+            escritor = csv.DictWriter(salida, fieldnames=campos)
+            escritor.writeheader()
+            escritor.writerows(self._historial())
+            return salida.getvalue().encode("utf-8-sig")
 
     def accion(self, accion, clase="normal", velocidad=1):
         with self.lock:
@@ -61,6 +114,7 @@ class Sesion:
                 raise ValueError("Escenario o velocidad no válidos")
             self._avanzar()
             if accion == "reiniciar":
+                self._cerrar_alerta(self.transcurrido, "reinicio")
                 self._reiniciar(clase, velocidad)
             elif accion == "iniciar" and self.transcurrido < self.duracion:
                 self.ancla = self.reloj()
@@ -77,6 +131,8 @@ class Sesion:
     def _estado(self):
         n = self.n
         return {
+            "corrida_id": self.corrida_id,
+            "alertas": self._historial(),
             "escenario": self.clase,
             "velocidad": self.velocidad,
             "estado": "finalizada" if self.transcurrido >= self.duracion else (
@@ -86,6 +142,9 @@ class Sesion:
             "muestras": n,
             "total_muestras": len(self.datos["tiempo_s"]),
             "periodo_muestreo_s": self.p.Ts,
+            "calentamiento_muestras": CALENTAMIENTO,
+            "ventana_muestras": VENTANA,
+            "primer_diagnostico_muestras": CALENTAMIENTO + VENTANA,
             "consigna_C": self.p.consigna,
             "serie": {clave: self.datos[clave][:n].tolist() for clave in (
                 "tiempo_s", "temperatura_medida_C", "calefactor")},
@@ -97,18 +156,22 @@ def crear_servidor(sesion, puerto=8501):
     pagina = Path(__file__).with_name("dashboard.html").read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
-        def responder(self, status, contenido, tipo="application/json; charset=utf-8"):
+        def responder(self, status, contenido, tipo="application/json; charset=utf-8", descarga=None):
             cuerpo = contenido if isinstance(contenido, bytes) else json.dumps(contenido, ensure_ascii=False).encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", tipo)
             self.send_header("Content-Length", str(len(cuerpo)))
             self.send_header("Cache-Control", "no-store")
+            if descarga:
+                self.send_header("Content-Disposition", f'attachment; filename="{descarga}"')
             self.end_headers()
             self.wfile.write(cuerpo)
 
         def do_GET(self):
             if self.path == "/":
                 self.responder(200, pagina, "text/html; charset=utf-8")
+            elif self.path == "/api/alertas.csv":
+                self.responder(200, sesion.exportar_alertas(), "text/csv; charset=utf-8", "historial-alertas-s5.csv")
             elif self.path == "/api/estado":
                 try:
                     self.responder(200, sesion.estado())

@@ -13,7 +13,7 @@ from collections import deque
 import numpy as np
 
 from diagnosticador import Diagnosticador
-from features import PASO, VENTANA
+from features import CALENTAMIENTO, PASO, VENTANA
 from planta import CLASES, ParametrosPlanta, anomalia_aleatoria, simular
 
 if __name__ == "__main__":
@@ -35,7 +35,7 @@ if __name__ == "__main__":
     for k in range(n):
         buf_y.append(r["temperatura_medida_C"][k])
         buf_u.append(r["calefactor"][k])
-        if k >= VENTANA and (k + 1) % PASO == 0:
+        if k + 1 >= CALENTAMIENTO + VENTANA and (k + 1 - CALENTAMIENTO - VENTANA) % PASO == 0:
             res = diag.diagnosticar(buf_y, buf_u)
             t = (k + 1) * p.Ts
             marca = "!!" if res["alerta"] else "  "

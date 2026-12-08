@@ -56,8 +56,12 @@ Abrir http://127.0.0.1:8501. En Windows con el entorno del proyecto:
 
 El menú enlaza a monitoreo, diagnóstico y configuración. El panel muestra
 temperatura, calefactor y probabilidades; permite iniciar, pausar y reiniciar.
-Muestreo: 2 s; ventana: 60 s; diagnóstico cada 30 s, desde las 45 muestras.
+Muestreo: 2 s; ventana: 60 s; diagnóstico cada 30 s, desde las 60 muestras
+(30 de calentamiento y 30 de análisis).
 Las velocidades 10× y 30× son demostraciones con tiempos simulados.
+El historial agrupa las alertas por tipo detectado, registra su cierre y permite
+filtrarlas o descargarlas en CSV. Se conserva entre corridas mientras el servidor
+esté abierto; el CSV incluye tiempos simulados y la fecha de registro en UTC.
 
 ## Modelo
 

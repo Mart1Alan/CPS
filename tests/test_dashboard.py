@@ -48,7 +48,6 @@ def test_ventanas_y_sin_muestras_futuras(corrida):
     assert estado["muestras"] == 45
     assert len(diag.ventanas) == 1
     np.testing.assert_equal(diag.ventanas[0][0], sesion.datos["temperatura_medida_C"][15:45])
-    # Una consulta tardía procesa también las ventanas intermedias.
     reloj.ahora = 148
     assert sesion.estado()["muestras"] == 75
     assert len(diag.ventanas) == 3
@@ -120,3 +119,43 @@ def test_http_y_origen(corrida):
         servidor.shutdown()
         servidor.server_close()
         hilo.join()
+
+
+def test_reloj_continuo_independiente_de_las_muestras(corrida):
+    sesion, reloj, _ = corrida
+    sesion.accion("iniciar")
+    reloj.ahora = 1.5
+    estado = sesion.estado()
+    assert estado["tiempo_simulado_s"] == 1.5
+    assert estado["muestras"] == 1
+    sesion.accion("pausar")
+    reloj.ahora = 10
+    assert sesion.estado()["tiempo_simulado_s"] == 1.5
+    sesion.accion("iniciar")
+    reloj.ahora = 10.5
+    estado = sesion.estado()
+    assert estado["tiempo_simulado_s"] == 2
+    assert estado["muestras"] == 2
+    assert sesion.accion("reiniciar", "normal", 30)["tiempo_simulado_s"] == 0
+    sesion.accion("iniciar")
+    reloj.ahora = 10.55
+    estado = sesion.estado()
+    assert estado["tiempo_simulado_s"] == pytest.approx(1.5)
+    assert estado["muestras"] == 1
+
+
+def test_reloj_cubre_el_ultimo_intervalo_de_muestreo(corrida):
+    sesion, reloj, _ = corrida
+    sesion.accion("iniciar")
+    reloj.ahora = 1198
+    estado = sesion.estado()
+    assert estado["muestras"] == 600
+    assert estado["estado"] == "en_curso"
+    sesion.accion("pausar")
+    reloj.ahora = 1300
+    assert sesion.estado()["tiempo_simulado_s"] == 1198
+    sesion.accion("iniciar")
+    reloj.ahora = 1302
+    estado = sesion.estado()
+    assert estado["tiempo_simulado_s"] == estado["duracion_s"] == 1200
+    assert estado["estado"] == "finalizada"

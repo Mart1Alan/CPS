@@ -43,38 +43,21 @@ python src/demo_tiempo_real.py --clase fuga_termica --rapido
 python -m pytest -v tests/
 ```
 
-## Dashboard local — primer avance
+## Dashboard local
 
-Con las dependencias instaladas y el modelo generado, ejecutar desde la raíz:
+Generar el modelo con `python src/diagnosticador.py` y ejecutar:
 
 ```bash
 python src/dashboard.py
 ```
 
-Abrir http://127.0.0.1:8501. En Windows, si usas el entorno virtual del proyecto:
+Abrir http://127.0.0.1:8501. En Windows con el entorno del proyecto:
+`.\.venv\Scripts\python.exe src/dashboard.py`.
 
-```powershell
-.\.venv\Scripts\python.exe src/dashboard.py
-```
-
-El panel muestra temperatura medida, estado del calefactor, gráfico temporal y el
-diagnóstico estimado con probabilidades. Permite iniciar, pausar, continuar y
-reiniciar corridas de los cuatro escenarios. Cambiar escenario o velocidad reinicia
-la corrida. El servidor es local y las pestañas comparten la misma corrida.
-
-La reproducción usa muestras cada 2 s y conserva las ventanas de 60 s del
-diagnosticador. Como en la demo por consola, el primer análisis se realiza al
-reunir 45 muestras, y luego cada 15 muestras (30 s). El panel consulta al servidor
-cada segundo; este intervalo es una configuración, no una medición de cumplimiento.
-Las velocidades 10× y 30× sirven para demostraciones: sus tiempos son simulados
-y no constituyen mediciones de disponibilidad o retrasos del servicio.
-
-El modelo se carga y precalienta al arrancar. Si falta, ejecutar primero
-`python src/diagnosticador.py`. El archivo de modelo y `.venv/` son locales y
-están ignorados por Git. Para usar otro puerto: `python src/dashboard.py --puerto 8502`.
-
-Este avance cubre la interfaz básica. El historial de alertas, los KPIs de servicio,
-sus ensayos y el video de respaldo quedan para las siguientes etapas.
+El menú enlaza a monitoreo, diagnóstico y configuración. El panel muestra
+temperatura, calefactor y probabilidades; permite iniciar, pausar y reiniciar.
+Muestreo: 2 s; ventana: 60 s; diagnóstico cada 30 s, desde las 45 muestras.
+Las velocidades 10× y 30× son demostraciones con tiempos simulados.
 
 ## Modelo
 

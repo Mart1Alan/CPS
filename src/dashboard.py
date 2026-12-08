@@ -15,11 +15,7 @@ from planta import CLASES, ParametrosPlanta, anomalia_aleatoria, simular
 
 
 class Sesion:
-    """Una corrida local compartida por las pestañas del panel.
-
-    El reloj de pared controla la reproducción; el diagnóstico conserva la ventana
-    y el paso de la demo existente. Pausar no consume tiempo simulado.
-    """
+    """Corrida con pausa y diagnóstico por ventanas."""
 
     def __init__(self, diagnosticador, reloj=time.monotonic):
         self.diag = diagnosticador
@@ -32,6 +28,7 @@ class Sesion:
         self.clase, self.velocidad = clase, velocidad
         rng = np.random.default_rng(123)
         self.datos = simular(self.p, 600, anomalia_aleatoria(clase, 600, rng), rng)
+        self.duracion = len(self.datos["tiempo_s"]) * self.p.Ts
         self.n = 0
         self.resultado = None
         self.activa = False
@@ -42,7 +39,7 @@ class Sesion:
         if not self.activa:
             return
         ahora = self.reloj()
-        self.transcurrido += max(0, ahora - self.ancla) * self.velocidad
+        self.transcurrido = min(self.duracion, self.transcurrido + max(0, ahora - self.ancla) * self.velocidad)
         self.ancla = ahora
         objetivo = min(len(self.datos["tiempo_s"]), math.floor(self.transcurrido / self.p.Ts) + 1)
         for k in range(self.n, objetivo):
@@ -53,7 +50,7 @@ class Sesion:
                 )
                 self.resultado = {**self.resultado, "tiempo_s": float(self.datos["tiempo_s"][k])}
         self.n = objetivo
-        if self.n == len(self.datos["tiempo_s"]):
+        if self.transcurrido >= self.duracion:
             self.activa = False
 
     def accion(self, accion, clase="normal", velocidad=1):
@@ -65,7 +62,7 @@ class Sesion:
             self._avanzar()
             if accion == "reiniciar":
                 self._reiniciar(clase, velocidad)
-            elif accion == "iniciar" and self.n < len(self.datos["tiempo_s"]):
+            elif accion == "iniciar" and self.transcurrido < self.duracion:
                 self.ancla = self.reloj()
                 self.activa = True
             elif accion == "pausar":
@@ -82,8 +79,10 @@ class Sesion:
         return {
             "escenario": self.clase,
             "velocidad": self.velocidad,
-            "estado": "finalizada" if n == len(self.datos["tiempo_s"]) else (
+            "estado": "finalizada" if self.transcurrido >= self.duracion else (
                 "en_curso" if self.activa else "pausada" if n else "lista"),
+            "tiempo_simulado_s": self.transcurrido,
+            "duracion_s": self.duracion,
             "muestras": n,
             "total_muestras": len(self.datos["tiempo_s"]),
             "periodo_muestreo_s": self.p.Ts,
@@ -123,7 +122,6 @@ def crear_servidor(sesion, puerto=8501):
             if self.path != "/api/control":
                 self.responder(404, {"error": "Ruta desconocida"})
                 return
-            # El control se admite únicamente desde el propio panel local.
             if self.headers.get("Origin") not in (None, f"http://{self.headers.get('Host')}"):
                 self.responder(403, {"error": "Origen no permitido"})
                 return

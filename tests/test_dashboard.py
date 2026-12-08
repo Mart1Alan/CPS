@@ -1,0 +1,122 @@
+"""Comportamiento del reloj, ventanas y controles del dashboard local."""
+import json
+import sys
+import threading
+from pathlib import Path
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
+
+import numpy as np
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+from dashboard import Sesion, crear_servidor
+
+
+class Reloj:
+    ahora = 0.0
+
+    def __call__(self):
+        return self.ahora
+
+
+class DiagnosticoPrueba:
+    def __init__(self):
+        self.ventanas = []
+
+    def diagnosticar(self, y, u):
+        self.ventanas.append((y.copy(), u.copy()))
+        return {"clase": "normal", "alerta": False, "mensaje": "Operación normal",
+                "probabilidades": {"normal": 1.0}, "latencia_ms": 1.0}
+
+
+@pytest.fixture
+def corrida():
+    reloj, diag = Reloj(), DiagnosticoPrueba()
+    return Sesion(diag, reloj), reloj, diag
+
+
+def test_ventanas_y_sin_muestras_futuras(corrida):
+    sesion, reloj, diag = corrida
+    assert sesion.estado()["serie"]["tiempo_s"] == []
+    sesion.accion("iniciar")
+    reloj.ahora = 86
+    assert sesion.estado()["muestras"] == 44
+    assert diag.ventanas == []
+    reloj.ahora = 88
+    estado = sesion.estado()
+    assert estado["muestras"] == 45
+    assert len(diag.ventanas) == 1
+    np.testing.assert_equal(diag.ventanas[0][0], sesion.datos["temperatura_medida_C"][15:45])
+    # Una consulta tardía procesa también las ventanas intermedias.
+    reloj.ahora = 148
+    assert sesion.estado()["muestras"] == 75
+    assert len(diag.ventanas) == 3
+
+
+def test_pausa_continuacion_y_reinicio(corrida):
+    sesion, reloj, diag = corrida
+    sesion.accion("iniciar")
+    reloj.ahora = 10
+    assert sesion.accion("pausar")["muestras"] == 6
+    reloj.ahora = 100
+    assert sesion.estado()["muestras"] == 6
+    sesion.accion("iniciar")
+    reloj.ahora = 102
+    assert sesion.estado()["muestras"] == 7
+    estado = sesion.accion("reiniciar", "fuga_termica", 30)
+    assert estado["muestras"] == 0
+    assert estado["diagnostico"] is None
+    sesion.accion("iniciar")
+    reloj.ahora = 105
+    assert sesion.estado()["muestras"] == 46
+    assert len(diag.ventanas) == 1
+
+
+def test_fin_de_corrida(corrida):
+    sesion, reloj, diag = corrida
+    sesion.accion("reiniciar", "normal", 30)
+    sesion.accion("iniciar")
+    reloj.ahora = 1000
+    estado = sesion.estado()
+    assert estado["estado"] == "finalizada"
+    assert estado["muestras"] == 600
+    assert len(diag.ventanas) == 38
+    assert sesion.accion("iniciar")["estado"] == "finalizada"
+
+
+@pytest.mark.parametrize("accion,clase,velocidad", [
+    ("borrar", "normal", 1), ("reiniciar", "desconocida", 1),
+    ("reiniciar", "normal", 0), ("reiniciar", "normal", True),
+])
+def test_control_invalido_no_modifica_la_corrida(corrida, accion, clase, velocidad):
+    sesion, _, _ = corrida
+    with pytest.raises(ValueError):
+        sesion.accion(accion, clase, velocidad)
+    assert sesion.estado()["estado"] == "lista"
+
+
+def test_http_y_origen(corrida):
+    sesion, _, _ = corrida
+    servidor = crear_servidor(sesion, 0)
+    hilo = threading.Thread(target=servidor.serve_forever, daemon=True)
+    hilo.start()
+    base = f"http://127.0.0.1:{servidor.server_port}"
+    try:
+        with urlopen(base) as r:
+            assert b'<html lang="es">' in r.read()
+        with urlopen(base + "/api/estado") as r:
+            assert json.load(r)["muestras"] == 0
+        datos = json.dumps({"accion": "iniciar"}).encode()
+        with urlopen(Request(base + "/api/control", data=datos, headers={"Origin": base})) as r:
+            assert json.load(r)["estado"] == "en_curso"
+        with pytest.raises(HTTPError) as err:
+            urlopen(Request(base + "/api/control", data=datos, headers={"Origin": "https://ejemplo.com"}))
+        assert err.value.code == 403
+        with pytest.raises(HTTPError) as err:
+            urlopen(Request(base + "/api/control", data=b'[]'))
+        assert err.value.code == 400
+    finally:
+        servidor.shutdown()
+        servidor.server_close()
+        hilo.join()

@@ -21,6 +21,9 @@ src/
   diagnosticador.py         modelo para el dashboard: entrena/guarda y diagnosticar(y, u)
   demo_tiempo_real.py       ejemplo de diagnóstico en tiempo real (cada 30 s)
   dashboard.py              servidor del panel local
+  sesion_monitor.py         adquisición y diagnóstico en segundo plano
+  registro_servicio.py       respaldo local de sesiones y ensayos
+  metricas_servicio.js       cálculo y seguimiento de KPIs en el navegador
   dashboard.html            interfaz del monitor térmico
 tests/
   test_plan_pruebas.py      plan de pruebas P1–P8
@@ -84,6 +87,18 @@ de adquisición activa no evalúa cumplimiento.
 La adquisición se ejecuta en segundo plano; sus marcas reales y los diagnósticos
 quedan en registros/eventos.jsonl. La sesión se recupera pausada al reiniciar.
 Los registros locales están excluidos de Git.
+
+
+La [guía de uso y períodos de ejecución](docs/guia_dashboard.txt) reúne los pasos
+para preparar el entorno, usar el panel y consultar los tiempos configurados y medidos.
+
+El ensayo del 8 de diciembre de 2026 completó una corrida de 40 minutos a 1× en
+operación normal, con 1200 muestras, 77 diagnósticos y ninguna consulta fallida.
+Las cuatro metas de servicio se cumplieron en este ensayo local. Evidencias:
+
+- [Resultados explicados](resultados/servicio_2026-12-08/resultado-ensayo.txt).
+- [Resumen CSV](resultados/servicio_2026-12-08/resumen-servicio.csv).
+- [Informe JSON con registros detallados](resultados/servicio_2026-12-08/informe-servicio.json).
 
 ## Modelo
 

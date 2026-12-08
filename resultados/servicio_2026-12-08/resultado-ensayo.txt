@@ -1,0 +1,31 @@
+Validación de KPIs de servicio: Dashboard S5
+
+Descripción del ensayo
+
+El 8 de diciembre de 2026, entre las 17:08 y las 17:48 (hora de Santiago), se ejecutó una prueba del Dashboard S5 en el escenario de operación normal, a velocidad 1×. La prueba simuló 40 minutos de operación y se realizó sobre la versión d8f4311c93ae193e7e3703caf7617140a2b03664, usando un simulador local como fuente de datos. En total se adquirieron 1200 muestras.
+
+El tiempo real de la corrida fue de 2.399,998 s, y de ese tiempo se pudo comprobar adquisición activa durante 2.399,919 s. Esto supera con holgura el mínimo requerido de 1800 s, así que la prueba tiene duración suficiente para validar los indicadores. Durante el ensayo se hicieron 2321 consultas al sistema, todas correctas y ninguna fallida.
+
+Resultados
+
+Los cuatro indicadores cumplieron su meta:
+
+- Disponibilidad: fue de 100 %, frente a una meta de más del 99 %. Como no hubo ningún sondeo fallido, la disponibilidad observada es total. Se calculó sobre 2321 observaciones.
+- Actualización del panel: el mayor intervalo entre dos actualizaciones correctas fue de 1.886,3 ms, muy por debajo del límite de 5000 ms. Se calculó sobre 2321 observaciones.
+- Retraso de medición: fue de 1.735,4 ms, dentro de la meta de menos de 2000 ms, aunque con menos margen que los otros indicadores. Se calculó sobre las 1200 muestras.
+- Latencia del diagnóstico: fue de 48,978 ms, frente a un máximo permitido de 500 ms. Se calculó sobre 77 observaciones.
+
+Además, las adquisiciones fueron muy regulares. El intervalo real entre una y otra tuvo una mediana de 2.000 ms, un p95 de 2.015 ms y un máximo de 2.031 ms, es decir, muy cercano a los 2 s esperados. El p95 indica el valor que no superó el 95 % de los intervalos medidos; el 5 % restante fue mayor.
+
+Cómo se midió cada indicador
+
+- Duración real: corresponde al tiempo real de seguimiento de la corrida. No incluye las pausas y termina cuando la corrida finaliza.
+- Adquisición activa: se suman los intervalos de hasta 5 s entre sondeos correctos consecutivos que reportan adquisición activa a 1×. Si el hueco entre dos sondeos es mayor, no se considera observación continua, por lo que ese tiempo no se acredita.
+- Disponibilidad observada: es la proporción de sondeos correctos sobre los sondeos completados. Un fallo o un timeout cuenta como sondeo fallido. Hay que tener presente que esto no equivale a un tiempo de actividad medido de forma continua, solo refleja lo que se observó en cada sondeo.
+- Actualización del panel: es el mayor intervalo real entre dos actualizaciones correctas. El primer intervalo comienza al iniciar el ensayo, y cada fallo alarga el intervalo siguiente, porque la próxima actualización correcta tarda más en llegar.
+- Retraso de medición: se toma la primera vez que se recibe cada muestra a 1×. Se mide el tiempo real desde que la muestra fue adquirida hasta que se sirve, y se suma la duración completa de la petición. Esto da una cota superior del retraso real. Como la fuente es el simulador local, el valor no incluye efectos de una red real.
+- Latencia del diagnóstico: es el máximo de la suma de tres tiempos: cálculo de características, reducción y clasificación, medidos por el diagnosticador. No se incluyen los análisis anteriores al inicio del ensayo.
+
+Archivos de salida
+
+El CSV contiene el resumen exportado por el mismo código del panel, de modo que las cifras coinciden con las que se ven en pantalla. El JSON conserva los registros detallados con sus marcas de tiempo, por si se necesita revisar el detalle de cada observación.

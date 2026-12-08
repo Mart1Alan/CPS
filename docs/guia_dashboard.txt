@@ -1,0 +1,64 @@
+Dashboard S5: guía de uso y períodos de ejecución
+
+Preparación y ejecución
+
+Desde la carpeta del repositorio, en PowerShell, preparar el entorno una vez:
+
+    python -m venv .venv
+    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+Si faltan data/dataset.csv o data/corridas.json, generarlos antes de entrenar:
+
+    .\.venv\Scripts\python.exe src/generar_dataset.py
+
+Para crear el modelo local y abrir el servidor:
+
+    .\.venv\Scripts\python.exe src/diagnosticador.py
+    .\.venv\Scripts\python.exe src/dashboard.py
+
+El modelo se guarda en modelos/diagnosticador.joblib. Si ya existe, basta con ejecutar dashboard.py. Esperar el mensaje «Dashboard S5» y abrir http://127.0.0.1:8501. Mantener el servidor ejecutándose mientras se usa el panel.
+
+Uso del panel
+
+En «Configurar corrida», elegir el escenario, la reproducción y la duración. Las opciones de 20, 30 y 40 minutos corresponden a 600, 900 y 1200 muestras. La consigna se mantiene en 31 °C y el muestreo en 2 s, como en el entrenamiento del modelo.
+
+«Iniciar corrida» comienza la adquisición y los KPIs. «Pausar» congela ambos seguimientos y «Continuar» los reanuda. Al finalizar, la evaluación queda disponible. «Reiniciar» o cambiar la configuración prepara otra corrida, limpia sus KPIs y conserva el ensayo anterior archivado.
+
+El gráfico permite alternar temperatura y calefactor. El diagnóstico analiza las señales medidas y muestra la clase estimada y su distribución de probabilidades. Las alertas se agrupan por tipo detectado; pueden filtrarse y descargarse desde el historial.
+
+El tiempo de la cámara es simulado. Los KPIs miden segundos reales: una corrida de 20 minutos a 30× tarda unos 40 segundos reales, sin contar pausas. Para evaluar las metas de servicio, elegir 1× y una duración de 40 minutos; el seguimiento debe reunir al menos 30 minutos de adquisición activa.
+
+Durante ese ensayo, mantener el panel abierto sin recargarlo ni reiniciar la corrida. Recargar o cerrar el panel interrumpe la observación: los datos se recuperan como resultados parciales. Reiniciar el servidor recupera la sesión pausada.
+
+Descargas y respaldo
+
+El CSV del historial contiene los eventos de alerta. En «KPIs de servicio», «Resumen CSV» contiene las metas y los valores medidos; «Informe JSON» incluye además muestras, consultas, diagnósticos y sus marcas de tiempo.
+
+Los respaldos automáticos de la sesión y los ensayos se guardan en registros/, que está excluido de Git. Las evidencias seleccionadas del ensayo del 8 de diciembre están en resultados/servicio_2026-12-08/: resultado-ensayo.txt, resumen-servicio.csv e informe-servicio.json.
+
+Períodos de ejecución para la arquitectura
+
+Tiempos configurados a velocidad 1×:
+
+- Adquisición: una muestra cada 2 s, ejecutada en segundo plano por el servidor.
+- Consulta del panel: espera 1 s después de completar cada petición antes de enviar la siguiente; el intervalo real incluye la duración de la petición.
+- Ventana de análisis: 30 muestras, equivalentes a 60 s de señal.
+- Nuevo diagnóstico: cada 15 muestras, equivalentes a 30 s de señal.
+- Primer diagnóstico: al reunir 60 muestras, después de descartar las primeras 30 de calentamiento. Como la primera muestra está en t = 0, la ventana inicial termina en t = 118 s, aproximadamente dos minutos después de iniciar.
+
+Períodos observados en el ensayo del 8 de diciembre de 2026:
+
+El p95 indica el valor que no superó el 95 % de los intervalos medidos; el 5 % restante fue mayor.
+
+- Adquisición: mediana 2.000 ms, p95 2.015 ms y máximo 2.031 ms, sobre 1199 intervalos.
+- Actualización del panel: mediana 1.021,5 ms, p95 1.082,3 ms y máximo 1.886,3 ms, sobre 2321 observaciones.
+- Intervalo entre resultados de diagnóstico: mediana 30.000 ms, p95 30.021 ms y máximo 30.053 ms, sobre 76 intervalos. Este intervalo es distinto del tiempo de cálculo, cuyo máximo fue 48,978 ms.
+
+Las velocidades 10× y 30× aceleran los períodos de la simulación. Las consultas del panel y las mediciones de rendimiento siguen usando el reloj real.
+
+Comprobaciones del código
+
+    .\.venv\Scripts\python.exe -m pytest -q tests/
+    node --test tests/metricas_servicio.test.cjs
+
+Las pruebas de JavaScript requieren Node.js. El dashboard se ejecuta con Python y el navegador. El código pasó las pruebas y el ensayo en operación normal cumplió las metas de servicio. Los resultados detallados están en resultado-ensayo.txt.

@@ -269,3 +269,29 @@ def test_duracion_completa_por_velocidad(corrida, velocidad, segundos_reales):
     assert estado["tiempo_simulado_s"] == estado["duracion_s"] == 1200
     assert estado["estado"] == "finalizada"
     assert estado["muestras"] == 600
+
+
+def test_registro_de_latencias_y_edad_de_muestra(corrida):
+    sesion, reloj, _ = corrida
+    assert sesion.estado()["edad_muestra_ms"] is None
+    sesion.accion("iniciar")
+    reloj.ahora = 1.5
+    estado = sesion.estado()
+    assert estado["edad_muestra_ms"] == 0
+    assert estado["ultima_muestra"]["retraso_adquisicion_ms"] == 1500
+    reloj.ahora = 118
+    estado = sesion.estado()
+    assert len(estado["analisis"]) == 1
+    assert estado["analisis"][0]["latencia_ms"] == 1
+    assert estado["analisis"][0]["fin_ventana_s"] == 118
+    primero = estado["analisis"][0]["id"]
+    assert len(sesion.estado()["analisis"]) == 1
+    sesion.accion("pausar")
+    assert sesion.estado()["edad_muestra_ms"] is None
+    sesion.accion("reiniciar", "normal", 1)
+    assert len(sesion.estado()["analisis"]) == 1
+    sesion.accion("iniciar")
+    reloj.ahora = 236
+    assert sesion.estado()["analisis"][-1]["id"] != primero
+    otra = Sesion(DiagnosticoPrueba(), Reloj())
+    assert otra.instancia_id != sesion.instancia_id

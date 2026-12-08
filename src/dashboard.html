@@ -112,6 +112,18 @@
     .fill { height: 100%; background: var(--mint); width: 0; transition: width .25s; }
     .diagnostic-foot { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; color: var(--muted); }
     .diagnostic-foot strong { display: block; color: var(--text); margin-top: 4px; font-size: 15px; font-weight: 500; }
+    .service { margin-top: 22px; }
+    .service .card-heading { flex-wrap: wrap; }
+    .service-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 9px; }
+    .service-actions .action { font-size: 14px; }
+    .run-parameters { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 16px; color: var(--muted); font-size: 13px; }
+    .run-parameters strong { color: var(--text); font-weight: 500; }
+    .service-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 18px 0; color: var(--muted); font-size: 14px; }
+    .service-summary strong { color: var(--text); font-weight: 500; font-variant-numeric: tabular-nums; }
+    .kpi-description { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; max-width: 240px; }
+    .save-notice { align-self: center; color: var(--mint); font-size: 13px; }
+    .save-notice.warning { color: var(--yellow); }
+    .service-status { margin-top: 16px; color: var(--muted); font-size: 14px; }
     .history { margin-top: 22px; }
     .history .card-heading { flex-wrap: wrap; }
     .history-actions { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-left: auto; }
@@ -236,6 +248,7 @@
       <a class="nav-link" href="#monitoreo" title="Monitoreo"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg><span class="side-text">Monitoreo</span></a>
       <a class="nav-link" href="#diagnostico-panel" title="Diagnóstico"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg><span class="side-text">Diagnóstico</span></a>
       <a class="nav-link" href="#historial" title="Historial de alertas"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg><span class="side-text">Alertas</span></a>
+      <a class="nav-link" href="#servicio" title="KPIs de servicio"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><span class="side-text">KPIs de servicio</span></a>
     </nav>
     <div class="side-foot"><strong class="side-text">Cámara térmica</strong></div>
   </aside>
@@ -256,9 +269,9 @@
       <div id="error" class="error" role="alert" hidden></div>
 
       <section class="metrics" aria-label="Estado actual">
-        <div class="metric"><div class="metric-heading">Temperatura medida<svg class="icon" aria-hidden="true"><use href="#i-thermo"/></svg></div><div class="value" id="temperatura">— <small>°C</small></div><div class="hint">Consigna: 31 °C</div></div>
+        <div class="metric"><div class="metric-heading">Temperatura medida<svg class="icon" aria-hidden="true"><use href="#i-thermo"/></svg></div><div class="value" id="temperatura">— <small>°C</small></div><div class="hint" id="consigna-actual">Consigna: 31 °C</div></div>
         <div class="metric"><div class="metric-heading">Calefactor<svg class="icon" aria-hidden="true"><use href="#i-power"/></svg></div><div class="value words" id="calefactor">—</div><div class="hint">Control ON/OFF</div></div>
-        <div class="metric"><div class="metric-heading">Tiempo simulado<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div><div class="value" id="tiempo">00:00</div><div class="hint">Corrida de 20 minutos</div></div>
+        <div class="metric"><div class="metric-heading">Tiempo simulado<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div><div class="value" id="tiempo">00:00</div><div class="hint" id="duracion-corrida">Corrida de 20 minutos</div></div>
         <div class="metric"><div class="metric-heading">Estado de la corrida<svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg></div><div class="value words" id="estado">Conectando…</div><div class="hint" id="muestras">0 / 600 muestras</div></div>
       </section>
 
@@ -267,12 +280,14 @@
         <div class="controls">
           <label>Escenario<select id="escenario"><option value="normal">Operación normal</option><option value="fuga_termica">Fuga térmica</option><option value="sensor_degradado">Sensor degradado</option><option value="ataque_fdi">Ataque FDI</option></select></label>
           <label>Reproducción<select id="velocidad"><option value="1">Tiempo real · 1×</option><option value="10">Demostración · 10×</option><option value="30">Demostración · 30×</option></select></label>
+          <label>Duración<select id="duracion"><option value="20">20 minutos</option><option value="30">30 minutos</option><option value="40">40 minutos</option></select></label>
           <div class="actions">
             <button id="iniciar" class="action primary"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span id="iniciar-texto">Iniciar corrida</span></button>
             <button id="pausar" class="action" disabled><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>Pausar</button>
             <button id="reiniciar" class="action"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reiniciar</button>
           </div>
         </div>
+        <div class="run-parameters"><span>Muestras previstas: <strong id="muestras-previstas">600</strong></span><span>Consigna: <strong id="consigna-configuracion">31 °C</strong></span><span>Muestreo: <strong id="muestreo-configuracion">cada 2 s</strong></span></div>
         <div class="progress-heading"><span>Avance de la corrida</span><span id="avance-texto">0 %</span></div>
         <div class="progress" role="progressbar" aria-label="Avance de la corrida" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="avance"><span id="avance-barra"></span></div>
       </section>
@@ -329,14 +344,30 @@
         <div class="history-empty" id="alertas-vacio"><strong>Sin alertas registradas</strong>Los eventos aparecerán cuando el modelo detecte una anomalía.</div>
       </section>
 
+      <section class="card service" id="servicio" aria-label="KPIs de servicio">
+        <div class="card-heading">
+          <div class="card-icon"><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></div>
+          <div><h2>KPIs de servicio</h2><p class="hint">Rendimiento de la corrida actual</p></div>
+        </div>
+        <div class="service-summary"><span>Tiempo medido: <strong id="duracion-medicion">0 min 0 s</strong></span><span>Meta de evaluación: <strong>30 min reales a 1×</strong></span><span>Intervalo entre muestras: <strong id="periodo-medicion">—</strong></span><span>Consultas al servidor: <strong id="sondeos-medicion">0</strong></span><span>Fallidas: <strong id="fallos-medicion">0</strong></span></div>
+        <div class="table-scroll"><table aria-label="Meta y medición de servicio"><thead><tr><th>Indicador</th><th>Meta</th><th>Medido</th><th>Observaciones</th><th>Evaluación</th></tr></thead><tbody id="filas-servicio"></tbody></table></div>
+        <p class="service-status" id="estado-medicion" role="status">Inicia una corrida para comenzar la medición.</p>
+        <div class="service-actions" style="margin-top:16px"><button class="action" id="descargar-resumen" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Resumen CSV</button><button class="action primary" id="descargar-medicion" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Informe JSON</button><span class="save-notice" id="estado-guardado" role="status" hidden></span></div>
+      </section>
     </main>
   </div>
 
+  <script src="/metricas_servicio.js"></script>
   <script>
     const $ = id => document.getElementById(id);
     const nombres = { lista: 'Lista', en_curso: 'En curso', pausada: 'Pausada', finalizada: 'Finalizada' };
     const clases = { normal: 'Operación normal', fuga_termica: 'Fuga térmica', sensor_degradado: 'Sensor degradado', ataque_fdi: 'Ataque FDI' };
     const movil = window.matchMedia('(max-width: 760px)');
+    const medicion = new MedicionServicio();
+    let recuperacionLista = false;
+    let ultimoGuardado = -Infinity;
+    let colaGuardado = Promise.resolve();
+    let avisoGuardado;
     let ultimo = null;
     let ocupado = false;
     let variable = 'temperatura';
@@ -376,12 +407,13 @@
       if (ultimo) requestAnimationFrame(() => dibujar(ultimo));
     }
 
-    async function api(ruta, datos) {
+    async function api(ruta, datos, signal) {
       const respuesta = await fetch(ruta, datos ? {
+        signal,
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(datos)
-      } : {});
+      } : { signal });
       const valor = await respuesta.json();
       if (!respuesta.ok) throw new Error(valor.error || 'No se pudo completar la solicitud.');
       return valor;
@@ -505,9 +537,137 @@
       $('alertas-vacio').append(titulo, document.createTextNode(alertas.length ? 'Selecciona otro estado para revisar el historial.' : 'Los eventos aparecerán cuando el modelo detecte una anomalía.'));
     }
 
-    function mostrar(s) {
+    function mostrarMedicion() {
+      const r = medicion.informe();
+      $('periodo-medicion').textContent = r.periodos_adquisicion.mediana_ms === null ? '—' : (r.periodos_adquisicion.mediana_ms / 1000).toFixed(2) + ' s';
+      $('duracion-medicion').textContent = duracionEnsayo(r.duracion_real_s);
+      $('sondeos-medicion').textContent = r.sondeos_correctos + r.sondeos_fallidos;
+      $('fallos-medicion').textContent = r.sondeos_fallidos;
+      $('descargar-resumen').disabled = medicion.inicio === null;
+      $('descargar-medicion').disabled = medicion.inicio === null;
+      const explicaciones = [
+        ['Conexión con el servidor', 'Porcentaje de consultas respondidas correctamente.'],
+        ['Actualización del panel', 'Mayor espera entre actualizaciones.'],
+        ['Llegada de mediciones', 'Demora desde adquirir una muestra hasta recibirla.'],
+        ['Tiempo de diagnóstico', 'Tiempo que tarda el modelo en analizar una ventana.'],
+      ];
+      const filas = r.kpis.map((k, i) => {
+        const fila = document.createElement('tr');
+        const valores = [explicaciones[i][0], k.meta, k.valor === null ? '—' : k.valor.toFixed(2) + ' ' + k.unidad, k.n,
+          k.cumple === null ? 'Pendiente' : k.cumple ? 'Cumple' : 'No cumple'];
+        for (const valor of valores) {
+          const celda = document.createElement('td');
+          celda.textContent = valor;
+          fila.append(celda);
+        }
+        const descripcion = document.createElement('small');
+        descripcion.className = 'kpi-description';
+        descripcion.textContent = explicaciones[i][1];
+        fila.firstChild.append(descripcion);
+        fila.title = k.metodo;
+        return fila;
+      });
+      $('filas-servicio').replaceChildren(...filas);
+      $('estado-medicion').textContent = r.estado === 'sin_medicion' ? 'La medición comienza automáticamente al iniciar la corrida.' :
+        r.estado === 'interrumpido' ? 'Seguimiento interrumpido al cerrar o recargar el panel. Resultados parciales hasta reiniciar la corrida.' :
+        r.estado === 'pausado' ? 'Medición pausada junto con la corrida.' :
+        !r.modo_1x ? 'Demostración acelerada: se registran tiempos reales; las metas se evalúan a 1×.' :
+        r.estado === 'en_curso' ? 'Medición automática en curso. La evaluación requiere 30 minutos de adquisición activa a 1×.' :
+        r.estado === 'parcial' ? 'Corrida finalizada. Medición parcial: no alcanzó 30 minutos de adquisición activa a 1×.' : 'Corrida finalizada. Evaluación disponible en la tabla y las descargas.';
+    }
+
+    function duracionEnsayo(segundos) {
+      const total = Math.floor(segundos);
+      const horas = Math.floor(total / 3600);
+      const minutos = Math.floor(total % 3600 / 60);
+      return `${horas ? horas + ' h ' : ''}${minutos} min ${total % 60} s`;
+    }
+
+    function avisarGuardado(mensaje, fallo = false) {
+      clearTimeout(avisoGuardado);
+      const aviso = $('estado-guardado');
+      aviso.textContent = mensaje;
+      aviso.classList.toggle('warning', fallo);
+      aviso.hidden = false;
+      if (!fallo) avisoGuardado = setTimeout(() => { aviso.hidden = true; aviso.textContent = ''; }, 2000);
+    }
+
+    function encolarGuardado(copia, actual = true) {
+      let local = false;
+      if (actual) {
+        try { localStorage.setItem('s5-medicion-v1', JSON.stringify(copia)); local = true; } catch (_) {}
+      }
+      colaGuardado = colaGuardado.catch(() => {}).then(async () => {
+        const controlador = new AbortController();
+        const limite = setTimeout(() => controlador.abort(), 3000);
+        try {
+          await api('/api/medicion', copia, controlador.signal);
+          if (actual && medicion.id === copia.id) avisarGuardado('✓ Medición guardada');
+        } catch (_) {
+          if (actual && medicion.id === copia.id) avisarGuardado(local ? 'Copia en disco pendiente; guardado en el navegador.' : 'No se pudo guardar la medición.', true);
+        } finally { clearTimeout(limite); }
+      });
+      return colaGuardado;
+    }
+
+    function guardarMedicion(forzar = false) {
+      if (medicion.inicio === null || ((!medicion.activa || medicion.pausada) && !forzar)) return;
+      if (!forzar && performance.now() - ultimoGuardado < 5000) return;
+      ultimoGuardado = performance.now();
+      return encolarGuardado(medicion.serializar());
+    }
+
+    function sincronizarMedicion(s, peticionMs) {
+      if (!recuperacionLista) return;
+      const evento = medicion.sincronizar(s, peticionMs);
+      if (evento.anterior) encolarGuardado(evento.anterior, false);
+      if (evento.cambio) {
+        try { localStorage.removeItem('s5-medicion-v1'); } catch (_) {}
+        clearTimeout(avisoGuardado);
+        $('estado-guardado').hidden = true;
+        ultimoGuardado = -Infinity;
+      }
+      if (evento.guardar) guardarMedicion(true);
+    }
+
+    async function recuperarMedicion() {
+      const copias = [];
+      try { const local = JSON.parse(localStorage.getItem('s5-medicion-v1')); if (local) copias.push(local); } catch (_) {}
+      const controlador = new AbortController();
+      const limite = setTimeout(() => controlador.abort(), 3000);
+      try {
+        const respuesta = await api('/api/medicion', undefined, controlador.signal);
+        if (respuesta.medicion) copias.push(respuesta.medicion);
+      } catch (_) {} finally { clearTimeout(limite); }
+      copias.sort((a, b) => (Date.parse(b.informe?.iniciada_en) || 0) - (Date.parse(a.informe?.iniciada_en) || 0) || (Date.parse(b.guardada_en) || 0) - (Date.parse(a.guardada_en) || 0));
+      try {
+        const estado = ultimo || await api('/api/estado');
+        for (const copia of copias) {
+          if (estado.ejecucion_id && copia.informe?.ejecucion_id === estado.ejecucion_id && medicion.restaurar(copia)) break;
+        }
+        recuperacionLista = true;
+        mostrar(estado);
+        if (medicion.interrumpida) guardarMedicion(true);
+      } catch (_) { recuperacionLista = true; }
+    }
+
+    function descargarMedicion(formato) {
+      const informe = medicion.informe();
+      const contenido = formato === 'json' ? JSON.stringify(informe, null, 2) : medicion.csv();
+      const blob = new Blob([contenido], { type: formato === 'json' ? 'application/json' : 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement('a');
+      enlace.href = url;
+      enlace.download = 'medicion-servicio-s5.' + formato;
+      enlace.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function mostrar(s, peticionMs = null) {
+      sincronizarMedicion(s, peticionMs);
       ultimo = s;
       mostrarHistorial(s);
+      mostrarMedicion();
       const n = s.muestras;
       const corriendo = s.estado === 'en_curso';
       const d = s.diagnostico;
@@ -526,9 +686,16 @@
       $('escenario').value = s.escenario;
       $('escenario-etiqueta').textContent = clases[s.escenario];
       $('velocidad').value = s.velocidad;
+      $('duracion').value = s.duracion_s / 60;
+      $('duracion').disabled = corriendo;
+      $('duracion-corrida').textContent = `Corrida de ${s.duracion_s / 60} minutos`;
+      $('muestras-previstas').textContent = s.total_muestras;
+      $('consigna-configuracion').textContent = `${s.consigna_C} °C`;
+      $('consigna-actual').textContent = `Consigna: ${s.consigna_C} °C`;
+      $('muestreo-configuracion').textContent = `cada ${s.periodo_muestreo_s} s`;
       $('escenario').disabled = corriendo;
       $('velocidad').disabled = corriendo;
-      $('iniciar').disabled = corriendo || s.estado === 'finalizada';
+      $('iniciar').disabled = !recuperacionLista || corriendo || s.estado === 'finalizada';
       $('iniciar-texto').textContent = s.estado === 'pausada' ? 'Continuar' : 'Iniciar corrida';
       $('pausar').disabled = !corriendo;
 
@@ -565,7 +732,7 @@
       if (ocupado) return;
       ocupado = true;
       try {
-        mostrar(await api('/api/control', { accion, escenario: $('escenario').value, velocidad: Number($('velocidad').value) }));
+        mostrar(await api('/api/control', { accion, escenario: $('escenario').value, velocidad: Number($('velocidad').value), duracion_min: Number($('duracion').value) }));
         error('');
       } catch (e) {
         error(e.message);
@@ -577,17 +744,25 @@
     async function consultar() {
       if (!ocupado) {
         ocupado = true;
+        const inicioPeticion = performance.now();
+        const controlador = new AbortController();
+        const limite = setTimeout(() => controlador.abort(), 3000);
         try {
-          mostrar(await api('/api/estado'));
+          const estado = await api('/api/estado', undefined, controlador.signal);
+          mostrar(estado, performance.now() - inicioPeticion);
           error('');
         } catch (e) {
+          medicion.registrar(false, null, performance.now() - inicioPeticion);
           error('Sin conexión con el servidor local. Comprueba que dashboard.py siga ejecutándose.');
           relojActivo = false;
           $('estado').textContent = 'Sin conexión';
           $('conexion').className = 'connection offline';
           $('conexion').textContent = 'Sin conexión';
         } finally {
+          clearTimeout(limite);
           ocupado = false;
+          mostrarMedicion();
+          guardarMedicion();
         }
       }
       setTimeout(consultar, 1000);
@@ -624,7 +799,7 @@
     }
 
     function sincronizarMenu() {
-      const linea = document.querySelector('.topbar').getBoundingClientRect().bottom + 36;
+      const linea = document.querySelector('.topbar').getBoundingClientRect().bottom + 72;
       const posiciones = enlaces.map(enlace => ({ enlace, top: document.querySelector(enlace.getAttribute('href')).getBoundingClientRect().top }));
       let activo = enlaces[0];
       if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4) {
@@ -666,15 +841,26 @@
     });
     window.addEventListener('scroll', programarMenu, { passive: true });
     window.addEventListener('resize', programarMenu);
+    window.addEventListener('pagehide', () => {
+      if (medicion.inicio !== null) {
+        try { localStorage.setItem('s5-medicion-v1', JSON.stringify(medicion.serializar())); } catch (_) {}
+      }
+    });
+    new ResizeObserver(programarMenu).observe(document.querySelector('main'));
     window.addEventListener('load', programarMenu);
     programarMenu();
+    $('descargar-resumen').onclick = () => descargarMedicion('csv');
+    $('descargar-medicion').onclick = () => descargarMedicion('json');
     $('filtro-alertas').onchange = () => { if (ultimo) mostrarHistorial(ultimo); };
     $('escenario').onchange = () => controlar('reiniciar');
     $('velocidad').onchange = () => controlar('reiniciar');
+    $('duracion').onchange = () => controlar('reiniciar');
     movil.addEventListener('change', () => menu(!movil.matches));
     window.addEventListener('resize', () => { if (ultimo) dibujar(ultimo); });
     menu(!movil.matches);
     actualizarReloj();
+    mostrarMedicion();
+    recuperarMedicion();
     consultar();
   </script>
 </body>

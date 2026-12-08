@@ -54,14 +54,36 @@ python src/dashboard.py
 Abrir http://127.0.0.1:8501. En Windows con el entorno del proyecto:
 `.\.venv\Scripts\python.exe src/dashboard.py`.
 
-El menú enlaza a monitoreo, diagnóstico y configuración. El panel muestra
+El menú enlaza a configuración, monitoreo, diagnóstico, alertas y KPIs de servicio. El panel muestra
 temperatura, calefactor y probabilidades; permite iniciar, pausar y reiniciar.
 Muestreo: 2 s; ventana: 60 s; diagnóstico cada 30 s, desde las 60 muestras
 (30 de calentamiento y 30 de análisis).
-Las velocidades 10× y 30× son demostraciones con tiempos simulados.
+La duración se puede elegir entre 20, 30 y 40 minutos (600, 900 y 1200 muestras).
+La consigna de 31 °C y el muestreo de 2 s se mantienen como en el entrenamiento;
+cambiarlos requiere validar de nuevo el diagnosticador. La configuración se conserva
+al reiniciar el servidor. Las velocidades 10× y 30× son demostraciones con tiempos simulados.
 El historial agrupa las alertas por tipo detectado, registra su cierre y permite
-filtrarlas o descargarlas en CSV. Se conserva entre corridas mientras el servidor
-esté abierto; el CSV incluye tiempos simulados y la fecha de registro en UTC.
+filtrarlas o descargarlas en CSV. Se conserva entre corridas y reinicios del servidor;
+el CSV incluye tiempos simulados y la fecha de registro en UTC.
+
+Los KPIs de servicio se miden automáticamente para la corrida actual. Al iniciar
+comienza el seguimiento; al pausar se congela; al terminar se detiene. Reiniciar
+la corrida o cambiar su configuración limpia el panel y archiva el ensayo anterior.
+La recuperación solo muestra ensayos asociados a la misma corrida.
+A 10× o 30× se registran pruebas de carga con tiempos reales, separadas del ensayo
+nominal a 1× y sin evaluar las metas normales.
+Para evaluar las metas, completar al menos 30 minutos de adquisición activa a 1×;
+una corrida de 40 minutos permite alcanzar esa duración. Descargar el resumen CSV
+o el informe JSON con los registros y métodos. La disponibilidad se estima por sondeos;
+el retraso usa la adquisición registrada en el simulador y la recepción en el panel,
+con la duración completa de la petición como cota superior.
+El guardado automático respalda los ensayos en registros/ y en el navegador.
+Al recargar la pestaña, un ensayo activo se recupera como interrumpido, sin sumar
+tiempo no observado. Un ensayo acelerado, interrumpido o de menos de 30 minutos
+de adquisición activa no evalúa cumplimiento.
+La adquisición se ejecuta en segundo plano; sus marcas reales y los diagnósticos
+quedan en registros/eventos.jsonl. La sesión se recupera pausada al reiniciar.
+Los registros locales están excluidos de Git.
 
 ## Modelo
 

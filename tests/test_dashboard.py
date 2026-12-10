@@ -123,6 +123,32 @@ def test_http_y_origen(corrida):
         hilo.join()
 
 
+def test_api_umap_expone_el_fondo_sin_ejecutar_diagnosticos(corrida):
+    import pandas as pd
+    sesion, _, diag = corrida
+    puntos = [{"x": 1.25, "y": -2.0, "clase": "normal"},
+              {"x": 3.5, "y": 4.0, "clase": "ataque_fdi"}]
+    diag.fondo_2d = lambda: pd.DataFrame(puntos)
+    servidor = crear_servidor(sesion, 0)
+    hilo = threading.Thread(target=servidor.serve_forever, daemon=True)
+    hilo.start()
+    try:
+        with urlopen(f"http://127.0.0.1:{servidor.server_port}/api/umap") as r:
+            assert json.load(r) == {"puntos": puntos}
+        del diag.fondo_2d
+        with pytest.raises(HTTPError) as err:
+            urlopen(f"http://127.0.0.1:{servidor.server_port}/api/umap")
+        assert err.value.code == 503
+        with urlopen(f"http://127.0.0.1:{servidor.server_port}/api/estado") as r:
+            assert json.load(r)["estado"] == "lista"
+        assert diag.ventanas == []
+        assert sesion.estado()["muestras"] == 0
+    finally:
+        servidor.shutdown()
+        servidor.server_close()
+        hilo.join()
+
+
 def test_reloj_continuo_independiente_de_las_muestras(corrida):
     sesion, reloj, _ = corrida
     sesion.accion("iniciar")

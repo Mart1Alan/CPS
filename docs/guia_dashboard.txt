@@ -24,7 +24,7 @@ En «Configurar corrida», elegir el escenario, la reproducción y la duración.
 
 «Iniciar corrida» comienza la adquisición y los KPIs. «Pausar» congela ambos seguimientos y «Continuar» los reanuda. Al finalizar, la evaluación queda disponible. «Reiniciar» o cambiar la configuración prepara otra corrida, limpia sus KPIs y conserva el ensayo anterior archivado.
 
-El gráfico permite alternar temperatura y calefactor. El diagnóstico analiza las señales medidas y muestra la clase estimada y su distribución de probabilidades. Las alertas se agrupan por tipo detectado; pueden filtrarse y descargarse desde el historial.
+El gráfico permite alternar temperatura y calefactor. El diagnóstico analiza las señales medidas y muestra la clase estimada y su distribución de probabilidades. En «Representación geométrica · UMAP», abrir el mapa para ver los puntos de referencia del modelo y la última ventana, resaltada con un aro blanco. El mapa usa el modelo existente y no vuelve a entrenarlo. Las alertas se agrupan por tipo detectado; pueden filtrarse por estado. El CSV descarga todo el historial, independientemente del filtro seleccionado. La alerta FDI informa de una posible manipulación de la lectura; no bloquea el ataque ni modifica automáticamente el controlador.
 
 El tiempo de la cámara es simulado. Los KPIs miden segundos reales: una corrida de 20 minutos a 30× tarda unos 40 segundos reales, sin contar pausas. Para evaluar las metas de servicio, elegir 1× y una duración de 40 minutos; el seguimiento debe reunir al menos 30 minutos de adquisición activa.
 

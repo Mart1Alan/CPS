@@ -149,9 +149,11 @@ class Sesion:
         for hilo in self.hilos:
             hilo.start()
 
-    def _fallo(self):
-        logging.exception("Error en adquisición o diagnóstico")
+    def _fallo(self, clave_corrida=None):
         with self.lock:
+            if self.parar.is_set() or (clave_corrida is not None and clave_corrida != self.clave_corrida):
+                return
+            logging.exception("Error en adquisición o diagnóstico")
             self.transcurrido = self._tiempo_actual()
             self.activa = False
             self.error = "Falló la adquisición o el diagnóstico; revisa el registro del servidor."
@@ -182,7 +184,7 @@ class Sesion:
                     with self.lock:
                         self._aplicar_resultado(tarea, resultado)
             except Exception:
-                self._fallo()
+                self._fallo(tarea[0])
             finally:
                 self.cola.task_done()
 

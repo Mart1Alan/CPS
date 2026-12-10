@@ -85,6 +85,50 @@ def test_diagnostico_lento_no_bloquea_adquisicion_y_se_descarta_si_reinicia():
         sesion.cerrar()
 
 
+@pytest.mark.parametrize("reiniciar", [False, True])
+def test_error_de_diagnostico_solo_detiene_su_corrida(reiniciar):
+    class FalloControlado(Diagnostico):
+        def __init__(self):
+            self.entro = threading.Event()
+            self.liberar = threading.Event()
+
+        def diagnosticar(self, y, u):
+            self.entro.set()
+            assert self.liberar.wait(3)
+            raise ValueError("Fallo controlado del diagnóstico")
+
+    reloj, diag = Reloj(), FalloControlado()
+    sesion = Sesion(diag, reloj, automatico=True)
+    sesion.iniciar_productor()
+    try:
+        sesion.accion("iniciar")
+        reloj.ahora = 118
+        sesion.despertar.set()
+        assert diag.entro.wait(3)
+        anterior = sesion.clave_corrida
+        if reiniciar:
+            nueva = sesion.accion("reiniciar", "fuga_termica", 1)
+            assert nueva["ejecucion_id"] != anterior
+            sesion.accion("iniciar")
+        diag.liberar.set()
+        esperar(lambda: sesion.cola.unfinished_tasks == 0)
+        if reiniciar:
+            estado = sesion.estado()
+            assert sesion.error is None
+            assert estado["ejecucion_id"] == nueva["ejecucion_id"]
+            assert estado["estado"] == "en_curso"
+            assert estado["diagnostico"] is None
+            assert estado["analisis"] == []
+            assert estado["alertas"] == []
+        else:
+            with pytest.raises(RuntimeError, match="Falló la adquisición o el diagnóstico"):
+                sesion.estado()
+            assert not sesion.activa
+    finally:
+        diag.liberar.set()
+        sesion.cerrar()
+
+
 def test_recupera_corrida_pausada_alertas_y_analisis(tmp_path):
     reloj = Reloj()
     registro = RegistroServicio(tmp_path)

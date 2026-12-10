@@ -112,6 +112,14 @@
     .fill { height: 100%; background: var(--mint); width: 0; transition: width .25s; }
     .diagnostic-foot { margin-top: 20px; padding-top: 15px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 13px; color: var(--muted); }
     .diagnostic-foot strong { display: block; color: var(--text); margin-top: 4px; font-size: 15px; font-weight: 500; }
+    .umap { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 16px; }
+    .umap summary { cursor: pointer; color: var(--text); font-weight: 600; }
+    .umap .hint { margin: 12px 0; }
+    .umap canvas { height: 400px; border-radius: 8px; }
+    .umap-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; color: var(--muted); font-size: 12px; }
+    .umap-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .umap-legend i { width: 8px; height: 8px; border-radius: 50%; background: var(--punto); }
+    .umap-legend .current { border: 2px solid white; background: transparent; width: 12px; height: 12px; }
     .service { margin-top: 22px; }
     .service .card-heading { flex-wrap: wrap; }
     .service-actions { margin-left: auto; display: flex; flex-wrap: wrap; gap: 9px; }
@@ -325,6 +333,17 @@
             <div class="prob"><span>Ataque FDI</span><strong id="p-ataque_fdi">—</strong><div class="track"><div id="b-ataque_fdi" class="fill"></div></div></div>
           </div>
           <div class="diagnostic-foot"><div>Último análisis<strong id="diagnostico-tiempo">—</strong></div><div>Tiempo de cálculo<strong id="latencia">—</strong></div></div>
+          <details class="umap" id="mapa-umap">
+            <summary>Representación geométrica · UMAP</summary>
+            <p class="hint">Puntos de referencia del modelo entrenado y posición de la última ventana analizada.</p>
+            <canvas id="umap-grafico" role="img" aria-label="Mapa UMAP de las cuatro clases"></canvas>
+            <div class="umap-legend" aria-label="Clases del mapa UMAP">
+              <span><i style="--punto:#81dfbf"></i>Normal</span><span><i style="--punto:#ffd27b"></i>Fuga térmica</span>
+              <span><i style="--punto:#b9a5f8"></i>Sensor degradado</span><span><i style="--punto:#ff9c96"></i>Ataque FDI</span>
+              <span><i class="current"></i>Ventana actual</span>
+            </div>
+            <p class="hint" id="umap-estado" role="status">Abre el mapa para cargar los puntos de referencia.</p>
+          </details>
         </section>
       </div>
 
@@ -334,7 +353,7 @@
           <div><h2>Historial de alertas</h2><p class="hint">Eventos detectados durante las corridas.</p></div>
           <div class="history-actions">
             <label>Mostrar<select id="filtro-alertas"><option value="todas">Todas</option><option value="activas">Activas</option><option value="cerradas">Cerradas</option><option value="interrumpidas">Interrumpidas</option><option value="finalizadas">Finalizadas</option></select></label>
-            <a class="action primary" id="descargar-alertas" href="/api/alertas.csv" download="historial-alertas-s5.csv"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descargar CSV</a>
+            <a class="action primary" id="descargar-alertas" title="Descargar todo el historial en CSV" href="/api/alertas.csv" download="historial-alertas-s5.csv"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Descargar CSV</a>
           </div>
         </div>
         <div class="history-summary"><span>Total: <strong id="total-alertas">0</strong></span><span>Activas: <strong id="activas-alertas">0</strong></span><span>Corrida actual: <strong id="corrida-actual">1</strong></span></div>
@@ -495,6 +514,140 @@
       ctx.arc(X(tiempos[ultimoIndice]), Y(valores[ultimoIndice]), 3.5, 0, Math.PI * 2);
       ctx.fillStyle = '#81dfbf';
       ctx.fill();
+    }
+
+    let fondoUmap = null;
+    let cargandoUmap = false;
+    let ultimoDibujoUmap = null;
+    const coloresUmap = { normal: '#81dfbf', fuga_termica: '#ffd27b', sensor_degradado: '#b9a5f8', ataque_fdi: '#ff9c96' };
+
+    async function cargarUmap() {
+      if (!$('mapa-umap').open || cargandoUmap) return;
+      if (fondoUmap) { dibujarUmap(); return; }
+      cargandoUmap = true;
+      $('umap-estado').textContent = 'Cargando puntos de referencia…';
+      const controlador = new AbortController();
+      const limite = setTimeout(() => controlador.abort(), 5000);
+      try {
+        const respuesta = await api('/api/umap', undefined, controlador.signal);
+        const puntos = respuesta.puntos;
+        if (!Array.isArray(puntos) || !puntos.length || puntos.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y) || !coloresUmap[p.clase])) {
+          throw new Error('Mapa UMAP no disponible.');
+        }
+        fondoUmap = puntos;
+        dibujarUmap();
+      } catch (_) {
+        $('umap-estado').textContent = 'No se pudo cargar el mapa. Cierra y abre esta sección para reintentar.';
+      } finally {
+        clearTimeout(limite);
+        cargandoUmap = false;
+      }
+    }
+
+    function dibujarUmap() {
+      if (!$('mapa-umap').open || !fondoUmap) return;
+      const canvas = $('umap-grafico');
+      const ancho = canvas.clientWidth;
+      if (!ancho) return;
+      const coord = ultimo?.diagnostico?.coord_2d;
+      const actual = Array.isArray(coord) && coord.length === 2 && coord.every(Number.isFinite) ? coord : null;
+      const xs = fondoUmap.map(p => p.x), ys = fondoUmap.map(p => p.y);
+      if (actual) { xs.push(actual[0]); ys.push(actual[1]); }
+      const xmin = Math.min(...xs), xmax = Math.max(...xs), ymin = Math.min(...ys), ymax = Math.max(...ys);
+      const rangoX = Math.max(xmax - xmin, 1e-6) * 1.08;
+      const rangoY = Math.max(ymax - ymin, 1e-6) * 1.08;
+      const izq = 56, der = 18, arriba = 18, abajo = 48;
+      const alto = Math.round(Math.max(300, Math.min(680, arriba + abajo + (ancho - izq - der) * rangoY / rangoX)));
+      canvas.style.height = alto + 'px';
+      const escala = window.devicePixelRatio || 1;
+      const clave = JSON.stringify([ancho, alto, escala, ultimo?.ejecucion_id, ultimo?.diagnostico?.tiempo_s, actual]);
+      if (clave === ultimoDibujoUmap) return;
+      ultimoDibujoUmap = clave;
+      canvas.width = Math.round(ancho * escala);
+      canvas.height = Math.round(alto * escala);
+      const ctx = canvas.getContext('2d');
+      ctx.scale(escala, escala);
+      const anchoPlot = ancho - izq - der, altoPlot = alto - arriba - abajo;
+      const factor = Math.min(anchoPlot / rangoX, altoPlot / rangoY);
+      const x0 = (xmin + xmax) / 2 - anchoPlot / (2 * factor);
+      const y0 = (ymin + ymax) / 2 - altoPlot / (2 * factor);
+      const X = x => izq + (x - x0) * factor;
+      const Y = y => arriba + altoPlot - (y - y0) * factor;
+      const marcas = (min, max, espacio) => {
+        const objetivo = (max - min) / Math.max(2, espacio / 80);
+        const base = 10 ** Math.floor(Math.log10(objetivo));
+        const pasos = [1, 2, 2.5, 5, 10].map(n => n * base);
+        const paso = pasos.reduce((a, b) => Math.abs(a - objetivo) <= Math.abs(b - objetivo) ? a : b);
+        const valores = [];
+        for (let k = Math.ceil(min / paso); k * paso <= max + paso * 1e-9; k++) valores.push(k * paso);
+        return valores;
+      };
+      const formato = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 3 });
+      const xTicks = marcas(x0, x0 + anchoPlot / factor, anchoPlot);
+      const yTicks = marcas(y0, y0 + altoPlot / factor, altoPlot);
+      ctx.fillStyle = '#101923';
+      ctx.fillRect(0, 0, ancho, alto);
+      ctx.font = '11px system-ui';
+      ctx.lineWidth = .7;
+      ctx.strokeStyle = '#30404f99';
+      ctx.fillStyle = '#a9bbc9';
+      ctx.textBaseline = 'middle';
+      for (const x of xTicks) {
+        ctx.beginPath();
+        ctx.moveTo(X(x), arriba);
+        ctx.lineTo(X(x), arriba + altoPlot);
+        ctx.stroke();
+        ctx.textAlign = 'center';
+        ctx.fillText(formato.format(x), X(x), arriba + altoPlot + 17);
+      }
+      for (const y of yTicks) {
+        ctx.beginPath();
+        ctx.moveTo(izq, Y(y));
+        ctx.lineTo(izq + anchoPlot, Y(y));
+        ctx.stroke();
+        ctx.textAlign = 'right';
+        ctx.fillText(formato.format(y), izq - 9, Y(y));
+      }
+      ctx.strokeStyle = '#526273';
+      ctx.strokeRect(izq, arriba, anchoPlot, altoPlot);
+      ctx.textAlign = 'center';
+      ctx.font = '12px system-ui';
+      ctx.fillText('UMAP 1', izq + anchoPlot / 2, alto - 10);
+      ctx.save();
+      ctx.translate(14, arriba + altoPlot / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.fillText('UMAP 2', 0, 0);
+      ctx.restore();
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(izq, arriba, anchoPlot, altoPlot);
+      ctx.clip();
+      ctx.globalAlpha = .24;
+      for (const punto of fondoUmap) {
+        ctx.beginPath();
+        ctx.arc(X(punto.x), Y(punto.y), .65, 0, Math.PI * 2);
+        ctx.fillStyle = coloresUmap[punto.clase];
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      if (actual) {
+        const x = X(actual[0]), y = Y(actual[1]);
+        ctx.beginPath();
+        ctx.arc(x, y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#101923';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(x, y, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = coloresUmap[ultimo.diagnostico.clase];
+        ctx.fill();
+      }
+      ctx.restore();
+      const descripcion = actual ? `Ventana actual: ${clases[ultimo.diagnostico.clase]} · ${reloj(ultimo.diagnostico.tiempo_s)}` : 'Esperando el primer diagnóstico para ubicar la ventana actual.';
+      $('umap-estado').textContent = descripcion;
+      canvas.setAttribute('aria-label', `Dispersión UMAP con ${fondoUmap.length} puntos de referencia, ejes UMAP 1 y UMAP 2 a igual escala. ${descripcion}`);
     }
 
     function mostrarHistorial(s) {
@@ -666,6 +819,7 @@
     function mostrar(s, peticionMs = null) {
       sincronizarMedicion(s, peticionMs);
       ultimo = s;
+      dibujarUmap();
       mostrarHistorial(s);
       mostrarMedicion();
       const n = s.muestras;
@@ -852,6 +1006,8 @@
     $('descargar-resumen').onclick = () => descargarMedicion('csv');
     $('descargar-medicion').onclick = () => descargarMedicion('json');
     $('filtro-alertas').onchange = () => { if (ultimo) mostrarHistorial(ultimo); };
+    $('mapa-umap').addEventListener('toggle', cargarUmap);
+    new ResizeObserver(dibujarUmap).observe($('umap-grafico'));
     $('escenario').onchange = () => controlar('reiniciar');
     $('velocidad').onchange = () => controlar('reiniciar');
     $('duracion').onchange = () => controlar('reiniciar');

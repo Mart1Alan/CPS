@@ -37,6 +37,13 @@ def crear_servidor(sesion, puerto=8501):
                     self.responder(500, {"error": "No se pudo recuperar el ensayo guardado."})
             elif self.path == "/api/alertas.csv":
                 self.responder(200, sesion.exportar_alertas(), "text/csv; charset=utf-8", "historial-alertas-s5.csv")
+            elif self.path == "/api/umap":
+                try:
+                    puntos = sesion.diag.fondo_2d()[["x", "y", "clase"]].to_dict(orient="records")
+                    self.responder(200, {"puntos": puntos})
+                except Exception:
+                    self.log_error("No se pudo cargar el mapa UMAP")
+                    self.responder(503, {"error": "Mapa UMAP no disponible."})
             elif self.path == "/api/estado":
                 try:
                     self.responder(200, sesion.estado())
